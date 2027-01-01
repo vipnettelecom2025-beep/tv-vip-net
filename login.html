@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV-VIP-NET — Entrar</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='black'/%3E%3Cg stroke='%2339ff14' stroke-width='6' fill='none'%3E%3Cpath d='M30 22 L45 38 M70 22 L55 38'/%3E%3Crect x='18' y='36' width='64' height='48' rx='8'/%3E%3C/g%3E%3Cpath d='M42 50 L64 60 L42 70 Z' fill='%2339ff14'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; color: #f2f2f2; font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .caixa { width: 100%; max-width: 380px; text-align: center; }
+  .icone { width: 92px; height: 92px; margin: 0 auto 10px; }
+  h1 { color: #39ff14; font-size: 30px; letter-spacing: 1px; margin-bottom: 6px; }
+  p.sub { color: #bdbdbd; font-size: 15px; margin-bottom: 26px; }
+  label { display: block; text-align: left; font-size: 13px; color: #9a9a9a; margin-bottom: 6px; }
+  input { width: 100%; padding: 14px; font-size: 17px; border-radius: 10px; border: 1px solid #2c2c2c; background: #111; color: #fff; outline: none; }
+  input:focus { border-color: #39ff14; }
+  button { width: 100%; margin-top: 14px; padding: 15px; font-size: 17px; font-weight: 700; border: none; border-radius: 10px; background: #39ff14; color: #000; cursor: pointer; }
+  button:disabled { opacity: .55; }
+  .msg { margin-top: 18px; font-size: 15px; line-height: 1.45; min-height: 22px; }
+  .msg.erro { color: #ff6b6b; }
+  .msg a { color: #39ff14; font-weight: 700; }
+  .rodape { margin-top: 30px; font-size: 12px; color: #666; }
+</style>
+</head>
+<body>
+  <div class="caixa">
+    <svg class="icone" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke="#39ff14" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M30 20 L45 37 M70 20 L55 37"/>
+        <rect x="16" y="35" width="68" height="50" rx="9"/>
+      </g>
+      <path d="M41 49 L65 60 L41 71 Z" fill="#39ff14"/>
+    </svg>
+    <h1>TV-VIP-NET</h1>
+    <p class="sub">Canais ao vivo grátis para clientes VIPNET.<br>Entre com seu CPF ou telefone para assistir.</p>
+    <form id="form">
+      <label for="identificador">CPF ou telefone do cliente</label>
+      <input id="identificador" name="identificador" type="text" inputmode="numeric" autocomplete="username" placeholder="Ex.: 000.000.000-00 ou 89 90000-0000" required>
+      <button id="botao" type="submit">Entrar e assistir</button>
+    </form>
+    <div id="msg" class="msg"></div>
+    <div class="rodape">Exclusivo para clientes VIPNET com o contrato em dia.</div>
+  </div>
+<script>
+  var form = document.getElementById('form');
+  var msg = document.getElementById('msg');
+  var botao = document.getElementById('botao');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var identificador = document.getElementById('identificador').value;
+    msg.textContent = 'Consultando seu cadastro…';
+    msg.className = 'msg';
+    botao.disabled = true;
+    fetch('/api/entrar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identificador: identificador })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, j: j }; });
+    }).then(function (x) {
+      botao.disabled = false;
+      if (x.j && x.j.ok) { window.location.href = '/'; return; }
+      var texto = (x.j && x.j.mensagem) || 'Não deu certo. Tente de novo.';
+      msg.className = 'msg erro';
+      if (x.j && x.j.appUrl) {
+        msg.innerHTML = '';
+        msg.appendChild(document.createTextNode(texto + ' '));
+        var a = document.createElement('a');
+        a.href = x.j.appUrl; a.textContent = 'Abrir o APP-VIPNET';
+        msg.appendChild(a);
+      } else {
+        msg.textContent = texto;
+      }
+    }).catch(function () {
+      botao.disabled = false;
+      msg.className = 'msg erro';
+      msg.textContent = 'Sem conexão no momento. Tente de novo em instantes.';
+    });
+  });
+</script>
+</body>
+</html>

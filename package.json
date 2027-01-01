@@ -1,0 +1,9 @@
+{
+  "name": "tv-vip-net",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TV-VIP-NET — canais ao vivo para clientes VIPNET em dia (portão via API URA do SGP)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

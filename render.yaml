@@ -1,6 +1,12 @@
 services:
   - type: web
     name: tv-vip-net
-    env: static
-    buildCommand: ""
-    staticPublishPath: .
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: SGP_TOKEN
+        sync: false
+      - key: SGP_BASE_URL
+        value: https://gmaxchapada.sgp.tsmx.app
