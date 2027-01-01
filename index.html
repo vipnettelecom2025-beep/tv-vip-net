@@ -151,14 +151,15 @@
   @media (max-width:900px){ .apps{ grid-template-columns:repeat(3,1fr);} }
   @media (max-width:560px){ .apps{ grid-template-columns:repeat(2,1fr);} }
   .app-card{
-    display:flex; flex-direction:column; gap:8px; justify-content:center;
-    background:var(--card); border:1px solid var(--line); border-radius:16px;
-    padding:16px; color:var(--text); text-decoration:none; min-height:104px;
+    display:flex; flex-direction:column; gap:10px; align-items:center;
+    color:var(--text); text-decoration:none; padding:2px;
   }
-  .app-card:hover{ border-color:rgba(57,255,20,.6); }
+  .app-card img{
+    width:100%; aspect-ratio:3/2; object-fit:cover; display:block;
+    border-radius:18px; border:1px solid var(--line); background:#000;
+  }
+  .app-card:hover img{ border-color:rgba(57,255,20,.65); }
   .app-card b{ font-size:17px; }
-  .app-card span{ color:var(--muted); font-size:13px; line-height:1.4; }
-  .app-card .ext{ color:var(--green); font-weight:800; font-size:13px; }
 
   footer{
     margin-top:36px; padding:18px 4px 6px; border-top:1px solid var(--line);
@@ -266,12 +267,12 @@
       <p>Abre o site oficial em nova aba</p>
     </div>
     <div class="apps">
-      <a class="app-card" href="https://globoplay.globo.com/" target="_blank" rel="noopener"><b>Globoplay</b><span>Globo ao vivo e novelas no app oficial</span><span class="ext">Abrir ↗</span></a>
-      <a class="app-card" href="https://www.maissbt.com.br/" target="_blank" rel="noopener"><b>+SBT</b><span>SBT ao vivo e programas no app oficial</span><span class="ext">Abrir ↗</span></a>
-      <a class="app-card" href="https://www.bandplay.com/" target="_blank" rel="noopener"><b>Bandplay</b><span>Band ao vivo no app oficial</span><span class="ext">Abrir ↗</span></a>
-      <a class="app-card" href="https://www.recordplus.com/" target="_blank" rel="noopener"><b>RecordPlus</b><span>Record ao vivo no app oficial</span><span class="ext">Abrir ↗</span></a>
-      <a class="app-card" href="https://www.netflix.com/" target="_blank" rel="noopener"><b>Netflix</b><span>Filmes e séries no app oficial, com a assinatura do próprio cliente</span><span class="ext">Abrir ↗</span></a>
-      <a class="app-card" href="https://www.youtube.com/" target="_blank" rel="noopener"><b>YouTube</b><span>Vídeos, lives e música no site oficial</span><span class="ext">Abrir ↗</span></a>
+      <a class="app-card" href="https://www.netflix.com/" target="_blank" rel="noopener"><img src="/app-netflix.png" alt="Netflix"><b>Netflix</b></a>
+      <a class="app-card" href="https://globoplay.globo.com/" target="_blank" rel="noopener"><img src="/app-globoplay.png" alt="Globoplay"><b>Globoplay</b></a>
+      <a class="app-card" href="https://www.maissbt.com.br/" target="_blank" rel="noopener"><img src="/app-sbt.png" alt="+SBT"><b>+SBT</b></a>
+      <a class="app-card" href="https://www.bandplay.com/" target="_blank" rel="noopener"><img src="/app-bandplay.png" alt="Bandplay"><b>Bandplay</b></a>
+      <a class="app-card" href="https://www.recordplus.com/" target="_blank" rel="noopener"><img src="/app-recordplus.png" alt="RecordPlus"><b>RecordPlus</b></a>
+      <a class="app-card" href="https://www.youtube.com/" target="_blank" rel="noopener"><img src="/app-youtube.png" alt="YouTube"><b>YouTube</b></a>
     </div>
   </section>
 

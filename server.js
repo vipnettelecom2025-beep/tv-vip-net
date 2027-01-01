@@ -148,6 +148,12 @@ const server = http.createServer(async (req, res) => {
     '/icon-180.png': 'icon-180.png',
     '/icon-wifi-180.png': 'icon-180.png',
     '/icon-wifi-512.png': 'icon-512.png',
+    '/app-netflix.png': 'app-netflix.png',
+    '/app-globoplay.png': 'app-globoplay.png',
+    '/app-sbt.png': 'app-sbt.png',
+    '/app-bandplay.png': 'app-bandplay.png',
+    '/app-recordplus.png': 'app-recordplus.png',
+    '/app-youtube.png': 'app-youtube.png',
     '/icon-512.png': 'icon-512.png',
     '/favicon.png': 'icon-512.png',
     '/favicon.ico': 'icon-180.png'
