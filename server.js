@@ -116,11 +116,19 @@ function apiSair(req, res) {
   res.end(JSON.stringify({ ok: true }));
 }
 
-function servirArquivo(res, nome, tipo) {
+const zlib = require('zlib');
+
+function servirArquivo(req, res, nome, tipo) {
   const file = path.join(DIR, nome);
   if (!fs.existsSync(file)) { res.writeHead(404); return res.end('Não encontrado'); }
+  const bruto = fs.readFileSync(file);
+  // HTML comprimido: a página chega bem mais rápido na internet do cliente.
+  if (tipo.startsWith('text/html') && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+    res.writeHead(200, { 'Content-Type': tipo, 'Cache-Control': 'no-cache', 'Content-Encoding': 'gzip' });
+    return res.end(zlib.gzipSync(bruto));
+  }
   res.writeHead(200, { 'Content-Type': tipo, 'Cache-Control': 'no-cache' });
-  res.end(fs.readFileSync(file));
+  res.end(bruto);
 }
 
 const server = http.createServer(async (req, res) => {
@@ -146,10 +154,10 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' });
     return res.end(fs.readFileSync(path.join(DIR, ICONES[caminho])));
   }
-  if (caminho === '/entrar') return servirArquivo(res, 'login.html', 'text/html; charset=utf-8');
+  if (caminho === '/entrar') return servirArquivo(req, res, 'login.html', 'text/html; charset=utf-8');
   // Página da TV: só com sessão válida de cliente em dia.
-  if (sessaoValida(req)) return servirArquivo(res, 'index.html', 'text/html; charset=utf-8');
-  return servirArquivo(res, 'login.html', 'text/html; charset=utf-8');
+  if (sessaoValida(req)) return servirArquivo(req, res, 'index.html', 'text/html; charset=utf-8');
+  return servirArquivo(req, res, 'login.html', 'text/html; charset=utf-8');
 });
 
 server.listen(PORT, () => console.log(`TV-VIP-NET no ar na porta ${PORT} (SGP ${configurado() ? 'configurado' : 'SEM token — modo configuração'})`));

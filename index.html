@@ -382,10 +382,22 @@ function playChannel(ch, scroll){
   };
 
   if(isHls && window.Hls && Hls.isSupported()){
-    hls = new Hls({ enableWorker:true, lowLatencyMode:true });
+    hls = new Hls({
+      enableWorker: true,
+      lowLatencyMode: true,
+      capLevelToPlayerSize: false,
+      abrEwmaDefaultEstimate: 10000000,
+      maxBufferLength: 12,
+      liveSyncDurationCount: 2,
+      fragLoadingMaxRetry: 6,
+      manifestLoadingMaxRetry: 2
+    });
     hls.loadSource(ch.url);
     hls.attachMedia(video);
-    hls.on(Hls.Events.MANIFEST_PARSED, onReady);
+    hls.on(Hls.Events.MANIFEST_PARSED, function(){
+      if(hls.levels && hls.levels.length > 1) hls.startLevel = hls.levels.length - 1;
+      onReady();
+    });
     hls.on(Hls.Events.ERROR, function(ev, data){
       if(data && data.fatal) onFail();
     });
