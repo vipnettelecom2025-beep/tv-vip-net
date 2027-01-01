@@ -146,6 +146,19 @@
   .play-row{ margin-top:auto; display:flex; align-items:center; gap:8px; font-weight:800; color:var(--green); font-size:14px; }
   .play-row svg{ width:18px;height:18px; }
 
+  /* Abas */
+  .tabs{ display:flex; gap:10px; margin:20px 0 4px; }
+  .tab{ flex:1; padding:13px 8px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font:inherit; font-weight:800; font-size:16px; cursor:pointer; }
+  .tab.active{ background:#16a34a; border-color:#16a34a; color:#fff; }
+  /* Cartazes de filmes e series */
+  .poster-card{ padding:0 !important; overflow:hidden; }
+  .poster-card .poster{ position:relative; display:block; }
+  .poster-card .poster img{ width:100%; aspect-ratio:2/3; object-fit:cover; display:block; }
+  .poster-card .poster .badge{ position:absolute; top:10px; left:10px; }
+  .poster-card .ch-name{ margin:12px 14px 0; }
+  .poster-card .ch-desc{ margin-left:14px; margin-right:14px; }
+  .poster-card .play-row{ margin:0 14px 14px; }
+
   /* Apps */
   .apps{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
   @media (max-width:900px){ .apps{ grid-template-columns:repeat(3,1fr);} }
@@ -200,6 +213,29 @@
     <div class="status" id="statusBox"><span>●</span><span><strong>Toque em um canal abaixo</strong> para trocar. Se um canal demorar, toque em Recarregar.</span></div>
   </div>
 
+  <nav class="tabs" aria-label="Seções do TV-VIP-NET">
+    <button class="tab active" type="button" data-view="tv">TV</button>
+    <button class="tab" type="button" data-view="series">Séries</button>
+    <button class="tab" type="button" data-view="filmes">Filmes</button>
+  </nav>
+
+  <div id="view-tv">
+  <!-- APPS OFICIAIS -->
+  <section aria-labelledby="h-apps">
+    <div class="sec-head">
+      <h2 id="h-apps">Aplicativos</h2>
+      <p>Abre o site oficial em nova aba</p>
+    </div>
+    <div class="apps">
+      <a class="app-card" href="https://www.netflix.com/" target="_blank" rel="noopener"><img src="/app-netflix.png" alt="Netflix"><b>Netflix</b></a>
+      <a class="app-card" href="https://globoplay.globo.com/" target="_blank" rel="noopener"><img src="/app-globoplay.png" alt="Globoplay"><b>Globoplay</b></a>
+      <a class="app-card" href="https://www.maissbt.com.br/" target="_blank" rel="noopener"><img src="/app-sbt.png" alt="+SBT"><b>+SBT</b></a>
+      <a class="app-card" href="https://www.bandplay.com/" target="_blank" rel="noopener"><img src="/app-bandplay.png" alt="Bandplay"><b>Bandplay</b></a>
+      <a class="app-card" href="https://www.recordplus.com/" target="_blank" rel="noopener"><img src="/app-recordplus.png" alt="RecordPlus"><b>RecordPlus</b></a>
+      <a class="app-card" href="https://www.youtube.com/" target="_blank" rel="noopener"><img src="/app-youtube.png" alt="YouTube"><b>YouTube</b></a>
+    </div>
+  </section>
+
   <!-- CANAIS PÚBLICOS -->
   <section aria-labelledby="h-publicos">
     <div class="sec-head">
@@ -250,31 +286,32 @@
     <div class="grid" id="grid-news"></div>
   </section>
 
-  <!-- FILMES E SÉRIES GRÁTIS -->
+  </div>
+
+  <div id="view-filmes" hidden>
+  <!-- FILMES GRÁTIS -->
   <section aria-labelledby="h-vod">
     <div class="sec-head">
-      <h2 id="h-vod">Filmes e Séries Grátis</h2>
+      <h2 id="h-vod">Filmes</h2>
       <p>Para assistir aqui mesmo, sem conta e sem pagar</p>
-      <span class="count">5 TÍTULOS</span>
+      <span class="count">13 TÍTULOS</span>
     </div>
-    <div class="grid" id="grid-vod"></div>
+    <div class="grid posters" id="grid-vod"></div>
   </section>
+  </div>
 
-  <!-- APPS OFICIAIS -->
-  <section aria-labelledby="h-apps">
+  <div id="view-series" hidden>
+  <!-- SÉRIES GRÁTIS -->
+  <section aria-labelledby="h-series">
     <div class="sec-head">
-      <h2 id="h-apps">Apps oficiais das emissoras</h2>
-      <p>Abre o site oficial em nova aba</p>
+      <h2 id="h-series">Séries</h2>
+      <p>Episódios completos para assistir aqui mesmo</p>
+      <span class="count">2 SÉRIES</span>
     </div>
-    <div class="apps">
-      <a class="app-card" href="https://www.netflix.com/" target="_blank" rel="noopener"><img src="/app-netflix.png" alt="Netflix"><b>Netflix</b></a>
-      <a class="app-card" href="https://globoplay.globo.com/" target="_blank" rel="noopener"><img src="/app-globoplay.png" alt="Globoplay"><b>Globoplay</b></a>
-      <a class="app-card" href="https://www.maissbt.com.br/" target="_blank" rel="noopener"><img src="/app-sbt.png" alt="+SBT"><b>+SBT</b></a>
-      <a class="app-card" href="https://www.bandplay.com/" target="_blank" rel="noopener"><img src="/app-bandplay.png" alt="Bandplay"><b>Bandplay</b></a>
-      <a class="app-card" href="https://www.recordplus.com/" target="_blank" rel="noopener"><img src="/app-recordplus.png" alt="RecordPlus"><b>RecordPlus</b></a>
-      <a class="app-card" href="https://www.youtube.com/" target="_blank" rel="noopener"><img src="/app-youtube.png" alt="YouTube"><b>YouTube</b></a>
-    </div>
+    <div class="grid posters" id="grid-series"></div>
   </section>
+  </div>
+
 
   <footer><strong>TV-VIP-NET</strong> — canais públicos e gratuitos</footer>
 </div>
@@ -311,11 +348,22 @@ var CHANNELS = [
   { grid:"grid-news", name:"France 24", cat:"Notícias Internacionais", initials:"F24", desc:"Notícias internacionais em francês da France 24, ao vivo 24 horas.", url:"https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8" },
   { grid:"grid-news", name:"France 24 Español", cat:"Notícias Internacionais", initials:"F24", desc:"Notícias internacionais em espanhol da France 24, ao vivo 24 horas.", url:"https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8" },
   // Filmes e Séries Grátis (licença aberta / domínio público — tocam no próprio player)
-  { grid:"grid-vod", kind:"vod", name:"Big Buck Bunny", cat:"Filmes e Séries Grátis", initials:"BB", desc:"Animação completa da Blender Studio: um coelho gigante resolve se vingar dos bichinhos que vivem pegando no pé dele.", url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
-  { grid:"grid-vod", kind:"vod", name:"Sintel", cat:"Filmes e Séries Grátis", initials:"SI", desc:"Fantasia da Blender Studio: uma jovem atravessa terras geladas em busca do filhote de dragão que ela um dia salvou.", url:"https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4" },
-  { grid:"grid-vod", kind:"vod", name:"Tears of Steel", cat:"Filmes e Séries Grátis", initials:"TS", desc:"Ficção científica da Blender Studio: quarenta anos depois de um ataque de robôs a Amsterdã, cientistas tentam mudar o passado.", url:"https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" },
-  { grid:"grid-vod", kind:"vod", name:"Elephants Dream", cat:"Filmes e Séries Grátis", initials:"ED", desc:"Animação surreal da Blender Studio: dois viajantes exploram uma máquina infinita e cheia de mistérios.", url:"https://archive.org/download/ElephantsDream/ed_1024.mp4" },
-  { grid:"grid-vod", kind:"vod", name:"Jejum de Amor (1940)", cat:"Filmes e Séries Grátis", initials:"JA", desc:"Comédia clássica em domínio público: um editor de jornal faz de tudo para segurar no cargo sua melhor repórter — que também é sua ex-esposa.", url:"https://archive.org/download/his_girl_friday/his_girl_friday.mp4" }
+  { grid:"grid-vod", kind:"vod", name:"Big Buck Bunny", cat:"Filmes", initials:"BB", poster:"/filme-bbb.jpg", desc:"Animação completa da Blender Studio: um coelho gigante resolve se vingar dos bichinhos que vivem pegando no pé dele.", url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+  { grid:"grid-vod", kind:"vod", name:"Sintel", cat:"Filmes", initials:"SI", poster:"/filme-sintel.jpg", desc:"Fantasia da Blender Studio: uma jovem atravessa terras geladas em busca do filhote de dragão que ela um dia salvou.", url:"https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"Tears of Steel", cat:"Filmes", initials:"TS", poster:"/filme-tos.jpg", desc:"Ficção científica da Blender Studio: quarenta anos depois de um ataque de robôs a Amsterdã, cientistas tentam mudar o passado.", url:"https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" },
+  { grid:"grid-vod", kind:"vod", name:"Elephants Dream", cat:"Filmes", initials:"ED", poster:"/filme-ed.jpg", desc:"Animação surreal da Blender Studio: dois viajantes exploram uma máquina infinita e cheia de mistérios.", url:"https://archive.org/download/ElephantsDream/ed_1024.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"Jejum de Amor (1940)", cat:"Filmes", initials:"JA", poster:"/filme-hgf.jpg", desc:"Comédia clássica em domínio público: um editor de jornal faz de tudo para segurar no cargo sua melhor repórter — que também é sua ex-esposa.", url:"https://archive.org/download/his_girl_friday/his_girl_friday.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"Charade (1963)", cat:"Filmes", initials:"CH", poster:"/filme-charade.jpg", desc:"Romance e suspense com Cary Grant e Audrey Hepburn: uma viúva é perseguida em Paris por homens atrás de uma fortuna roubada.", url:"https://archive.org/download/charade-1963-4k-uhd-rip/Charade%20%281963%29%20%5B4K%20Rip%5D.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"Nasce uma Estrela (1937)", cat:"Filmes", initials:"NE", poster:"/filme-star.jpg", desc:"O romance clássico original: uma jovem atriz sobe ao estrelato enquanto o astro que a descobriu entra em decadência.", url:"https://archive.org/download/AStarIsBorn1937FullHDMovie/A%20Star%20Is%20Born%20%281937%29%20Full%20HD%20Movie.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"McLintock! (1963)", cat:"Filmes", initials:"MC", poster:"/filme-mclintock.jpg", desc:"Faroeste de ação e comédia com John Wayne: um fazendeiro durão enfrenta corruptos, família e muita confusão no Velho Oeste.", url:"https://archive.org/download/mclintok_widescreen/McLintock_512kb.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"Kansas City Confidential (1952)", cat:"Filmes", initials:"KC", poster:"/filme-kansas.jpg", desc:"Ação policial noir: um ex-presidiário é incriminado por um assalto milionário e sai em busca dos verdadeiros culpados.", url:"https://archive.org/download/kansas-city-confidential-1952_202307/Kansas%20City%20Confidential%20%281952%29.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"O Último Homem na Terra (1964)", cat:"Filmes", initials:"UH", desc:"Ação e terror com Vincent Price: o único sobrevivente de uma praga luta para continuar vivo num mundo tomado por criaturas da noite.", url:"https://archive.org/download/the-last-man-on-earth-1964_202606/The%20Last%20Man%20on%20Earth%20-1964-.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"A Noite dos Mortos-Vivos (1968)", cat:"Filmes", initials:"NM", poster:"/filme-notld.jpg", desc:"O clássico do terror de George Romero: mortos voltam à vida e um grupo se refugia numa casa de fazenda para sobreviver à noite.", url:"https://archive.org/download/NightOfTheLivingDead-MPEG/NightOfTheLivingDead_512kb.mp4" },
+  { grid:"grid-vod", kind:"vod", name:"A Pequena Loja dos Horrores (1960)", cat:"Filmes", initials:"PL", desc:"Comédia de terror de Roger Corman: um florista atrapalhado cultiva uma planta que só se alimenta de uma coisa... gente.", url:"https://archive.org/download/the-little-shop-of-horrors-1960_202310/The%20Little%20Shop%20of%20Horrors%20(1960).mp4" },
+  { grid:"grid-vod", kind:"vod", name:"Plano 9 do Espaço Sideral (1959)", cat:"Filmes", initials:"P9", poster:"/filme-plan9.jpg", desc:"Ficção científica cult de Ed Wood, o 'pior filme já feito' e por isso mesmo imperdível: alienígenas ressuscitam os mortos para dominar a Terra.", url:"https://archive.org/download/plan-9-from-outer-space_202011/Plan%209%20from%20Outer%20Space%20%20%20Ed%20Wood%20(full%20movie).mp4" },
+  // Séries (episódios completos, domínio público)
+  { grid:"grid-series", kind:"vod", name:"Bonanza — Episódio 1", cat:"Séries", initials:"BO", desc:"A série de faroeste mais famosa da TV: a família Cartwright defende a fazenda Ponderosa. Episódio de estreia: 'Uma Rosa para Lotta'.", url:"https://archive.org/download/BONANZA-EPISODEONE/a36043401b0ce238a700820ee470bcf05a9acfcc.mp4" },
+  { grid:"grid-series", kind:"vod", name:"O Cavaleiro Solitário — Episódio 1", cat:"Séries", initials:"CS", poster:"/serie-ranger.jpg", desc:"O herói mascarado do Velho Oeste e seu fiel companheiro Tonto, no episódio que começa a lenda: 'A Chegada do Cavaleiro Solitário'.", url:"https://archive.org/download/TheLoneRanger1X01/The%20Lone%20Ranger%201X01.mp4" }
 ];
 
 var video = document.getElementById('video');
@@ -342,12 +390,21 @@ CHANNELS.forEach(function(ch, idx){
   var badge = ch.kind === 'vod'
     ? '<span class="badge free"><i></i>GRÁTIS</span>'
     : '<span class="badge"><i></i>AO VIVO</span>';
-  btn.innerHTML =
-    '<span class="card-top"><span class="ch-icon">' + ch.initials + '</span>' +
-    badge + '</span>' +
-    '<span class="ch-name">' + ch.name + '</span>' +
-    '<p class="ch-desc">' + ch.desc + '</p>' +
-    '<span class="play-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> Assistir agora</span>';
+  if(ch.poster){
+    btn.classList.add('poster-card');
+    btn.innerHTML =
+      '<span class="poster"><img src="' + ch.poster + '" alt="Capa de ' + ch.name + '" loading="lazy">' + badge + '</span>' +
+      '<span class="ch-name">' + ch.name + '</span>' +
+      '<p class="ch-desc">' + ch.desc + '</p>' +
+      '<span class="play-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> Assistir agora</span>';
+  } else {
+    btn.innerHTML =
+      '<span class="card-top"><span class="ch-icon">' + ch.initials + '</span>' +
+      badge + '</span>' +
+      '<span class="ch-name">' + ch.name + '</span>' +
+      '<p class="ch-desc">' + ch.desc + '</p>' +
+      '<span class="play-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> Assistir agora</span>';
+  }
   btn.addEventListener('click', function(){ playChannel(ch, true); });
   grid.appendChild(btn);
   ch._btn = btn;
@@ -420,6 +477,19 @@ function playChannel(ch, scroll){
     document.getElementById('playerShell').scrollIntoView({ behavior:'smooth', block:'start' });
   }
 }
+
+// Abas TV / Séries / Filmes
+var views = { tv: document.getElementById('view-tv'), series: document.getElementById('view-series'), filmes: document.getElementById('view-filmes') };
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    Object.keys(views).forEach(function(k){ if(views[k]) views[k].hidden = (k !== tab.dataset.view); });
+  });
+});
+
+// Ao abrir, já toca o primeiro canal
+if(CHANNELS.length) playChannel(CHANNELS[0], false);
 
 document.getElementById('btnReload').addEventListener('click', function(){
   if(current) playChannel(current, false);
