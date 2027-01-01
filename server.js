@@ -146,6 +146,8 @@ const server = http.createServer(async (req, res) => {
     '/apple-touch-icon.png': 'icon-180.png',
     '/apple-touch-icon-precomposed.png': 'icon-180.png',
     '/icon-180.png': 'icon-180.png',
+    '/icon-wifi-180.png': 'icon-180.png',
+    '/icon-wifi-512.png': 'icon-512.png',
     '/icon-512.png': 'icon-512.png',
     '/favicon.png': 'icon-512.png',
     '/favicon.ico': 'icon-180.png'
