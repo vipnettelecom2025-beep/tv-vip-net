@@ -12,6 +12,9 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-wifi-512.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-wifi-180.png" />
 <title>TV-VIP-NET</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://archive.org">
+<link rel="dns-prefetch" href="https://archive.org">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
   :root{
@@ -207,7 +210,7 @@
       </div>
     </div>
     <div class="video-box">
-      <video id="video" controls playsinline autoplay muted></video>
+      <video id="video" controls playsinline autoplay muted preload="auto"></video>
       <div class="overlay"><span class="dot" id="overlayDot"></span><span id="overlayName">TV-VIP-NET</span></div>
     </div>
     <div class="status" id="statusBox"><span>●</span><span><strong>Toque em um canal abaixo</strong> para trocar. Se um canal demorar, toque em Recarregar.</span></div>
@@ -423,7 +426,7 @@ CHANNELS.forEach(function(ch, idx){
   if(ch.poster){
     btn.classList.add('poster-card');
     btn.innerHTML =
-      '<span class="poster"><img src="' + ch.poster + '" alt="Capa de ' + ch.name + '" loading="lazy">' + badge + '</span>' +
+      '<span class="poster"><img src="' + ch.poster + '" alt="Capa de ' + ch.name + '" loading="lazy" decoding="async">' + badge + '</span>' +
       '<span class="ch-name">' + ch.name + '</span>' +
       '<p class="ch-desc">' + ch.desc + '</p>' +
       '<span class="play-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> Assistir agora</span>';
@@ -472,13 +475,19 @@ function playChannel(ch, scroll){
   if(isHls && window.Hls && Hls.isSupported()){
     hls = new Hls({
       enableWorker: true,
-      lowLatencyMode: true,
+      lowLatencyMode: false,
       capLevelToPlayerSize: false,
       abrEwmaDefaultEstimate: 10000000,
-      maxBufferLength: 12,
-      liveSyncDurationCount: 2,
-      fragLoadingMaxRetry: 6,
-      manifestLoadingMaxRetry: 2
+      maxBufferLength: 30,
+      maxMaxBufferLength: 60,
+      backBufferLength: 30,
+      liveSyncDurationCount: 3,
+      maxBufferHole: 0.5,
+      nudgeMaxRetry: 5,
+      fragLoadingMaxRetry: 8,
+      fragLoadingRetryDelay: 800,
+      levelLoadingMaxRetry: 4,
+      manifestLoadingMaxRetry: 3
     });
     hls.loadSource(ch.url);
     hls.attachMedia(video);
@@ -486,8 +495,16 @@ function playChannel(ch, scroll){
       if(hls.levels && hls.levels.length > 1) hls.startLevel = hls.levels.length - 1;
       onReady();
     });
+    var recuperacoes = 0;
     hls.on(Hls.Events.ERROR, function(ev, data){
-      if(data && data.fatal) onFail();
+      if(!data || current !== ch) return;
+      if(data.fatal){
+        recuperacoes++;
+        if(recuperacoes > 3) return onFail();
+        if(data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
+        else if(data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
+        else onFail();
+      }
     });
   } else if(!isHls || video.canPlayType('application/vnd.apple.mpegurl')){
     video.src = ch.url;
@@ -549,6 +566,9 @@ document.addEventListener('keydown', function(e){
 
 // Canal inicial
 playChannel(CHANNELS[0], false);
+</script>
+<script>
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }
 </script>
 </body>
 </html>

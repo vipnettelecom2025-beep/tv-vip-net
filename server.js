@@ -159,7 +159,7 @@ const server = http.createServer(async (req, res) => {
     '/favicon.ico': 'icon-180.png'
   };
   if (ICONES[caminho]) {
-    res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' });
+    res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' });
     return res.end(fs.readFileSync(path.join(DIR, ICONES[caminho])));
   }
   // Cartazes dos filmes e series (JPEG), publicos como os icones dos apps.
@@ -210,9 +210,10 @@ const server = http.createServer(async (req, res) => {
     'filme-wings.jpg',
   ]);
   if (CARTAZES.has(caminho.slice(1))) {
-    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' });
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800' });
     return res.end(fs.readFileSync(path.join(DIR, caminho.slice(1))));
   }
+  if (caminho === '/sw.js') return servirArquivo(req, res, 'sw.js', 'application/javascript; charset=utf-8');
   if (caminho === '/entrar') return servirArquivo(req, res, 'login.html', 'text/html; charset=utf-8');
   // Página da TV: só com sessão válida de cliente em dia.
   if (sessaoValida(req)) return servirArquivo(req, res, 'index.html', 'text/html; charset=utf-8');
