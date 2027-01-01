@@ -132,6 +132,20 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === 'POST' && caminho === '/api/sair') return apiSair(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+  // Ícones como arquivos de verdade, sem login: o iPhone só usa no atalho
+  // da tela inicial quando o ícone tem endereço próprio (data URI ele ignora).
+  const ICONES = {
+    '/apple-touch-icon.png': 'icon-180.png',
+    '/apple-touch-icon-precomposed.png': 'icon-180.png',
+    '/icon-180.png': 'icon-180.png',
+    '/icon-512.png': 'icon-512.png',
+    '/favicon.png': 'icon-512.png',
+    '/favicon.ico': 'icon-180.png'
+  };
+  if (ICONES[caminho]) {
+    res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' });
+    return res.end(fs.readFileSync(path.join(DIR, ICONES[caminho])));
+  }
   if (caminho === '/entrar') return servirArquivo(res, 'login.html', 'text/html; charset=utf-8');
   // Página da TV: só com sessão válida de cliente em dia.
   if (sessaoValida(req)) return servirArquivo(res, 'index.html', 'text/html; charset=utf-8');
