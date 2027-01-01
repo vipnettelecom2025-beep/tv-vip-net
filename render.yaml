@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: tv-vip-net
+    env: static
+    buildCommand: ""
+    staticPublishPath: .
