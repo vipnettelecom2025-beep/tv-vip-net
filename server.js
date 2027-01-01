@@ -162,6 +162,27 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' });
     return res.end(fs.readFileSync(path.join(DIR, ICONES[caminho])));
   }
+  // Cartazes dos filmes e series (JPEG), publicos como os icones dos apps.
+  const CARTAZES = new Set([
+    'filme-bbb.jpg',
+    'filme-sintel.jpg',
+    'filme-tos.jpg',
+    'filme-ed.jpg',
+    'filme-hgf.jpg',
+    'filme-notld.jpg',
+    'filme-plan9.jpg',
+    'filme-charade.jpg',
+    'filme-star.jpg',
+    'filme-mclintock.jpg',
+    'filme-kansas.jpg',
+    'serie-ranger.jpg',
+    'filme-lastman.jpg',
+    'serie-bonanza.jpg',
+  ]);
+  if (CARTAZES.has(caminho.slice(1))) {
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' });
+    return res.end(fs.readFileSync(path.join(DIR, caminho.slice(1))));
+  }
   if (caminho === '/entrar') return servirArquivo(req, res, 'login.html', 'text/html; charset=utf-8');
   // Página da TV: só com sessão válida de cliente em dia.
   if (sessaoValida(req)) return servirArquivo(req, res, 'index.html', 'text/html; charset=utf-8');
